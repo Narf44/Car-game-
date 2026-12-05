@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <raylib.h>
-#include "carro.h"
+#include "car.h"
 
 int main(void) {
     int larguraTela = 1280; // Inverti os nomes para ficar claro (1280 = largura, 768 = altura)

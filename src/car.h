@@ -1,5 +1,5 @@
-#ifndef CARRO_H
-#define CARRO_H
+#ifndef CAR_H
+#define CAR_H
 
 #include <raylib.h>
 
@@ -9,6 +9,10 @@ typedef struct {
     float posx;
     float posy;
     float speed;
+    float rotacao_carro;
+    float aumentospeed;
+    float diminuirspeed;
+
 } carro;
 
 void InicializarCarro(carro *c, int larguraTela, int alturaTela);
