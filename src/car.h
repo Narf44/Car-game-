@@ -12,7 +12,7 @@ typedef struct {
     float rotacao_carro;
     float aumentospeed;
     float diminuirspeed;
-
+    Texture2D carro_textura;
 } carro;
 
 void InicializarCarro(carro *c, int larguraTela, int alturaTela);

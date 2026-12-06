@@ -4,31 +4,32 @@
 void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
     c->xcarro = 60;
     c->ycarro = 100;
-    c->posx = larguraTela / 2.0f - 30;
-    c->posy = alturaTela / 2.0f - 50;
+    c->posx = larguraTela / 2 - -100;
+    c->posy = alturaTela / 2 - -100;
     c->speed = 0;
     c->rotacao_carro = 0;
     c->aumentospeed = 100;
-    c->diminuirspeed = 100;
+    c->diminuirspeed = 500;
+    c->carro_textura = LoadTexture("Assets/PNG/Cars/car_black_2.png");
+   
 }
 
 void AtualizarCarro(carro *c, float dt) {
     // Acelerar e frear
     if (IsKeyDown(KEY_W)) {
         c->speed += c->aumentospeed * dt;
-        if (c->speed > 200) {
-            c->speed = 200;
+        if (c->speed > 1000) {
+            c->speed = 1000;
         }
     } else if (IsKeyDown(KEY_S)) {
         c->speed -= c->diminuirspeed * dt;
-        // Pequena correção: usar '<=' em vez de '==' para números decimais (float)
-        if (c->speed <= -40) {
-            c->speed = -40;
+        if (c->speed <= -400) {
+            c->speed = -400;
         }
     } else {
         // Desaceleração natural
         if (c->speed > 0) {
-            c->speed -= 50 * dt;
+            c->speed -= 150 * dt;
             if (c->speed < 0) c->speed = 0;
         } else if (c->speed < 0) {
             c->speed += 50 * dt;
@@ -52,7 +53,6 @@ void AtualizarCarro(carro *c, float dt) {
     float radianos = PI * c->rotacao_carro / 180; 
     c->posx += sinf(radianos) * c->speed * dt;
     c->posy -= cosf(radianos) * c->speed * dt;
-
 }
    
 
@@ -62,11 +62,18 @@ void DesenharCarro(carro c) {
         .y = c.posy,
         .width = c.xcarro,
         .height = c.ycarro,
+    }; 
+    Rectangle car_texture_rec = {
+        .x = 0,
+        .y = 0,
+        .width = c.carro_textura.width,
+        .height = c.carro_textura.height,
     };
     Vector2 car_origin = {
         .x = c.xcarro/2,
         .y = c.ycarro/2
     };
-    DrawRectanglePro(car_rec, car_origin, c.rotacao_carro, WHITE);
+    DrawTexturePro(c.carro_textura, car_texture_rec, car_rec, car_origin, c.rotacao_carro, WHITE);
+    //DrawRectanglePro(car_rec, car_origin, c.rotacao_carro, WHITE);
    // DrawRectangle(c.posx, c.posy, c.xcarro, c.ycarro, WHITE);
 }
