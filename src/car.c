@@ -1,6 +1,6 @@
 #include "car.h"
 #include <math.h>
-
+extern float largada;
 
 void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
     c->xcarro = 60;
@@ -9,7 +9,7 @@ void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
     c->posy = 1770;
     c->speed = 0;
     c->rotacao_carro = 0;
-    c->aumentospeed = 100;
+    c->aumentospeed = 0;
     c->acelera_re = 40;
     c->diminuirspeed = 500;
     c->carro_textura = LoadTexture("Assets/PNG/Cars/car_black_2.png");
@@ -22,9 +22,12 @@ void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
 
 void AtualizarCarro(carro *c, float dt) {
     // Acelerar e frear  
+    
     if (IsKeyDown(KEY_W)) {
         c->speed += c->aumentospeed * dt;
-        if(c->speed <= 700){
+        if(c->speed<= 300){
+            c->aumentospeed = 150;
+        }else if(c->speed >= 200 && c->speed <= 700){
             c->aumentospeed = 100;
         }
         else if(c->speed >= 700 && c->speed < 900){
@@ -41,8 +44,8 @@ void AtualizarCarro(carro *c, float dt) {
         c->speed -= c->diminuirspeed * dt;
         }else{
             c->speed -= c->acelera_re * dt;
-            if (c->speed <= -150) {
-                c->speed = -145;
+            if (c->speed <= -300) {
+                c->speed = -295;
         }
         }
         
@@ -72,36 +75,31 @@ void AtualizarCarro(carro *c, float dt) {
     }
 
     // Movimento lateral (multiplicado por dt para ficar suave em qualquer PC)
-    if(c->speed > 15) {
+    if(c->speed > 15 && largada <=0) {
     if (IsKeyDown(KEY_D)) {
         c->rotacao_carro += speedrotacao * dt;
     } else if (IsKeyDown(KEY_A)) {
         c->rotacao_carro -= speedrotacao * dt;
     }
 }   
-    if(c->speed < -15) {
+    if(c->speed < -15 && largada <=0) {
          if (IsKeyDown(KEY_D)) {
             c->rotacao_carro -= speedrotacao * dt;
     }    else if (IsKeyDown(KEY_A)) {
             c->rotacao_carro += speedrotacao * dt;
     }
 }    
-    if(c->speed <= 0){
+    if(c->speed <= 0 || largada > 0){
         c->angulo_movimento = c-> rotacao_carro;
-    }else {
+    }else{
         c->angulo_movimento += (c->rotacao_carro - c-> angulo_movimento) * aux *dt;
-    }
+    }if (largada > 0) {
+            return;
+        }
 
     float radianos = PI * c->angulo_movimento / 180.0; 
     c->posx += sinf(radianos) * c->speed * dt;
     c->posy -= cosf(radianos) * c->speed * dt;
-
-   float subtracao = c->rotacao_carro - c->angulo_movimento;
-    if (subtracao < 0) {
-        subtracao = -subtracao;
-    }
-   
-   
 
     if ((IsKeyDown(KEY_SPACE)) && c->speed > 250) {
         float radRoda = PI * c->rotacao_carro / 180.;
@@ -121,12 +119,6 @@ void AtualizarCarro(carro *c, float dt) {
     }
 }
    
-        
-
-//}
-
-
-
 void DesenharCarro(carro c) {
     Rectangle car_rec = {
         .x = c.posx,
