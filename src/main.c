@@ -8,11 +8,12 @@
 typedef enum {
     INICIO,
     CORRENDO,
+    FIM_CORRIDA,
     SAIR
 } ESTADO;
 
 int main(void) {
-    int larguraTela = 1280; // Inverti os nomes para ficar claro (1280 = largura, 768 = altura)
+    int larguraTela = 1280; 
     int alturaTela = 768;
 
     carro car1;
@@ -20,16 +21,29 @@ int main(void) {
 
     InitWindow(larguraTela, alturaTela, "teste");
     SetTargetFPS(60);
+    InitAudioDevice();
+    Sound sommotor = LoadSound("Assets/Sons/engine_heavy_loop.wav");
 
     InicializarCarro(&car1, larguraTela, alturaTela);
     InicializarPista(&pista1, "Assets/PNG/pista.png", "Assets/PNG/pista_mascara.png", 2.0);
+    
+
+    //carro tá bugado na largada, apontando pra cima 
+    float largadaX = 5826;      
+    float largadaY = 1928;      
+    float largadaAngulo = 41;  
+
+     
+    car1.posx = largadaX;
+    car1.posy = largadaY;
+    car1.rotacao_carro = largadaAngulo;
+    
     Camera2D camera = {
                 .offset = (Vector2){larguraTela / 2, alturaTela / 2},
                 .target = (Vector2){car1.posx, car1.posy},
                 .rotation = 0,
                 .zoom = 1.0,
             };
-    car1.rotacao_carro = -45.0f;
 
     ESTADO estadoatual = INICIO;
 
@@ -37,37 +51,99 @@ int main(void) {
         float dt = GetFrameTime();
         
         if(estadoatual == CORRENDO){
+        
+        //som do carro n mexer
+        if (!IsSoundPlaying(sommotor)) 
+        PlaySound(sommotor);
+        float vel = car1.speed;
+        if(vel < 0){
+            vel = -vel;
+        }
+        float pitch = (0.75 + vel / 450.0) * 1.25;
+        SetSoundPitch(sommotor, pitch);
         float oldX = car1.posx, oldY = car1.posy;
         AtualizarCarro(&car1, dt);
         AtualizarPista(&pista1, &car1, oldX, oldY, dt);
-        camera.target = (Vector2){car1.posx, car1.posy};
+
+        //camera do carro n mexer, tá pronta
+        float larguraMapa = pista1.textura.width * pista1.escala;
+        float alturaMapa  = pista1.textura.height * pista1.escala;
+
+        float minX = larguraTela / 2;
+        float maxX = larguraMapa - (larguraTela / 2);
+
+        float minY = alturaTela / 2;
+        float maxY = alturaMapa - (alturaTela / 2);
+
+        if (larguraMapa <= larguraTela) {
+            camera.target.x = larguraMapa / 2;
+        } else {
+        camera.target.x = Clamp(car1.posx, minX, maxX); //clamp função da raylib pra travar a camera
+        }
+
+        if (alturaMapa <= alturaTela) {
+            camera.target.y = alturaMapa / 2;
+        } else {
+            camera.target.y = Clamp(car1.posy, minY, maxY);
+        }
         }
 
         BeginDrawing();
-
+           ClearBackground(BLACK);
+           if(IsKeyPressed(KEY_BACKSPACE)){
+                    estadoatual = SAIR;
+           }
            if(estadoatual == INICIO){
+                StopSound(sommotor);
                 DrawText("Pressione ENTER para começar a correr", larguraTela/2, alturaTela/2, 20, WHITE);
                 if(IsKeyPressed(KEY_ENTER)){
                     estadoatual = CORRENDO;
-                if(IsKeyPressed(KEY_BACKSPACE)){
-                    estadoatual == SAIR;
-                }
                 }
             }
             if(estadoatual == CORRENDO){
-            ClearBackground(BLACK);
-            BeginMode2D(camera);
-            DesenharPista(pista1);
-            DesenharCarro(car1);
-            }
-            if(estadoatual == SAIR){
-                DrawText("Deseja mesmo sair do jogo?", larguraTela/2, alturaTela/2, 20, WHITE);
+                BeginMode2D(camera);
+                DesenharPista(pista1);
+                DesenharCarro(car1);
+                EndMode2D();
+                DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
+
+                //estatíticas na tela
+                DrawRectangle(10, 10, 240, 110, BLACK);
+                DrawText(TextFormat("Volta: %d / %d", pista1.voltas, pista1.totalVoltas), 20, 20, 22, WHITE);
+                DrawText(TextFormat("Tempo da Volta: %.2f", pista1.tempoVoltaAtual), 20, 52, 22, WHITE);
+                DrawText(TextFormat("Melhor Volta: %.2f", pista1.melhorVolta), 20, 82, 22, WHITE);
+
+                if(pista1.voltas > pista1.totalVoltas){
+                    estadoatual = FIM_CORRIDA;
+                }
+            }else if(estadoatual == FIM_CORRIDA){
+                        StopSound(sommotor);
+                        DrawText("Fim de Corrida!", larguraTela /2 - 180, 220, 40, YELLOW);
+                        DrawText(TextFormat("Melhor Volta: %.2f s", pista1.voltas, pista1.totalVoltas), larguraTela/2 -140, 290, 26, WHITE);
+                        DrawText("Pressione 'R' para reiniciar a corrida",larguraTela/4, alturaTela/4, 20, WHITE);
+                        
+                        if(IsKeyPressed(KEY_R)){
+                            car1.posx = largadaX;
+                            car1.posy = largadaY;
+                            car1.rotacao_carro = largadaAngulo;
+                            car1.speed = 0.0;
+
+                            pista1.voltas = 1;
+                            pista1.tempoVoltaAtual = 0.0;
+                            pista1.passouCheckpoint = false;
+
+                            estadoatual = CORRENDO;
+                        }
+                    }
+            else if(estadoatual == SAIR){
+                StopSound(sommotor);
+                DrawText("Deseja mesmo sair do jogo?", larguraTela/2 - 140, alturaTela/2, 20, WHITE);
             // Draw start page buttons
                 Rectangle backButtonRect = { larguraTela / 2 - 50, alturaTela - 60, 150, 40 };
                 DrawRectangleRec(backButtonRect, BEIGE);
                 
             }
-        EndMode2D();
+       
         EndDrawing();
     }
 

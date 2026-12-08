@@ -8,8 +8,8 @@ void InicializarPista(Pista *p, char *caminhoVisual, char *caminhoMascara, float
     float w = p->textura.width * escala;
     float h = p->textura.height * escala;
 
-    p->linhaChegada = (Rectangle){ w * 0.85, h * 0.55, w * 0.12, h * 0.16 };
-    p->checkpoint   = (Rectangle){ w * 0.03, h * 0.35, w * 0.14, h * 0.30 };
+    p->linhaChegada = (Rectangle){5680, 1680, 340, 210};
+    p->checkpoint   = (Rectangle){3569, 450, 200, 400};
 
     p->passouCheckpoint = false;
     p->voltas = 1;
@@ -61,8 +61,8 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
 void DesenharPista(Pista p) {
     DrawTextureEx(p.textura, (Vector2){ 0.0, 0.0 }, 0.0, p.escala, WHITE);
 
-    // DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
-    // DrawRectangleLinesEx(p.checkpoint, 4.0, BLUE);
+     DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
+     DrawRectangleLinesEx(p.checkpoint, 4.0, BLUE);   //aqui são os retangulos da chegada
 }
 
 void DescarregarPista(Pista *p) {
