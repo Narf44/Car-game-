@@ -12,6 +12,7 @@ typedef struct {
     float rotacao_carro;
     float aumentospeed;
     float diminuirspeed;
+    float acelera_re;
     Texture2D carro_textura;
 } carro;
 

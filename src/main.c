@@ -59,7 +59,7 @@ int main(void) {
         if(vel < 0){
             vel = -vel;
         }
-        float pitch = (0.75 + vel / 450.0) * 1.25;
+        float pitch = (0.75 + vel / 1000) * 1.25;
         SetSoundPitch(sommotor, pitch);
         float oldX = car1.posx, oldY = car1.posy;
         AtualizarCarro(&car1, dt);
@@ -105,8 +105,16 @@ int main(void) {
                 DesenharPista(pista1);
                 DesenharCarro(car1);
                 EndMode2D();
-                DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
+               //descobrir as posições  DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
 
+               // Converte car1.speed para uma escala de km/h (ajuste o 0.45f para calibrar o topo de velocidade)
+                int kmh = car1.speed * 0.243;
+                if(car1.speed < 0){ 
+                    kmh = -car1.speed * 0.45;
+                }
+                DrawRectangle(larguraTela - 190, alturaTela - 90, 170, 70, Fade(BLACK, 0.6f));
+                DrawText(TextFormat("%03d", kmh), larguraTela - 175, alturaTela - 78, 42, WHITE);
+                DrawText("KM/H", larguraTela - 80, alturaTela - 62, 20, YELLOW);
                 //estatíticas na tela
                 DrawRectangle(10, 10, 240, 110, BLACK);
                 DrawText(TextFormat("Volta: %d / %d", pista1.voltas, pista1.totalVoltas), 20, 20, 22, WHITE);

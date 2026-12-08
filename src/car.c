@@ -8,8 +8,9 @@ void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
     c->posy = 1770;
     c->speed = 0;
     c->rotacao_carro = 0;
-    c->aumentospeed = 200;
-    c->diminuirspeed = 700;
+    c->aumentospeed = 125;
+    c->acelera_re = 40;
+    c->diminuirspeed = 500;
     c->carro_textura = LoadTexture("Assets/PNG/Cars/car_black_2.png");
    
 }
@@ -19,13 +20,18 @@ void AtualizarCarro(carro *c, float dt) {
     if (IsKeyDown(KEY_W)) {
         c->speed += c->aumentospeed * dt;
         if (c->speed > 1000) {
-            c->speed = 1000;
+            c->speed = 990;
         }
     } else if (IsKeyDown(KEY_S)) {
+        if(c->speed > 0){
         c->speed -= c->diminuirspeed * dt;
-        if (c->speed <= -400) {
-            c->speed = -400;
+        }else{
+            c->speed -= c->acelera_re * dt;
+            if (c->speed <= -150) {
+                c->speed = -145;
         }
+        }
+        
     } else {
         // Desaceleração natural
         if (c->speed > 0) {
