@@ -135,6 +135,7 @@ int main(void) {
                             car1.posy = largadaY;
                             car1.rotacao_carro = largadaAngulo;
                             car1.speed = 0.0;
+                            car1.angulo_movimento = car1.rotacao_carro;
 
                             pista1.voltas = 1;
                             pista1.tempoVoltaAtual = 0.0;

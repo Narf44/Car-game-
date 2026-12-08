@@ -1,6 +1,7 @@
 #include "car.h"
 #include <math.h>
 
+
 void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
     c->xcarro = 60;
     c->ycarro = 100;
@@ -8,20 +9,33 @@ void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
     c->posy = 1770;
     c->speed = 0;
     c->rotacao_carro = 0;
-    c->aumentospeed = 125;
+    c->aumentospeed = 100;
     c->acelera_re = 40;
     c->diminuirspeed = 500;
     c->carro_textura = LoadTexture("Assets/PNG/Cars/car_black_2.png");
-   
+    c->angulo_movimento = c-> rotacao_carro;
+    c->drift = false;   
+    
+    c->indiceRastro = 0;
+    c->totalRastros = 0;
 }
 
 void AtualizarCarro(carro *c, float dt) {
-    // Acelerar e frear
+    // Acelerar e frear  
     if (IsKeyDown(KEY_W)) {
         c->speed += c->aumentospeed * dt;
-        if (c->speed > 1000) {
-            c->speed = 990;
+        if(c->speed <= 700){
+            c->aumentospeed = 100;
         }
+        else if(c->speed >= 700 && c->speed < 900){
+            c->aumentospeed = 60;
+        }else if(c->speed >= 900){
+            c->aumentospeed = 30;
+        }
+        if (c->speed > 1000) {
+            c->speed = 995;
+        }
+        
     } else if (IsKeyDown(KEY_S)) {
         if(c->speed > 0){
         c->speed -= c->diminuirspeed * dt;
@@ -38,39 +52,80 @@ void AtualizarCarro(carro *c, float dt) {
             c->speed -= 150 * dt;
             if (c->speed < 0) c->speed = 0;
         } else if (c->speed < 0) {
-            c->speed += 300 * dt;
+            c->speed += 100 * dt;
             if (c->speed > 0) c->speed = 0;
         }
     }
 
     //c->posy -= c->speed * dt;
 
+    //drift 
+    float speedrotacao;
+    float aux;
+    
+    if(IsKeyDown(KEY_SPACE)){
+       speedrotacao = 130;
+       aux = 2.1;
+    }else{
+        speedrotacao = 80;
+        aux = 5.2;
+    }
+
     // Movimento lateral (multiplicado por dt para ficar suave em qualquer PC)
     if(c->speed > 15) {
     if (IsKeyDown(KEY_D)) {
-        c->rotacao_carro += 80 * dt;
+        c->rotacao_carro += speedrotacao * dt;
     } else if (IsKeyDown(KEY_A)) {
-        c->rotacao_carro -= 80 * dt;
+        c->rotacao_carro -= speedrotacao * dt;
     }
 }   
-     if(c->speed < -15) {
+    if(c->speed < -15) {
          if (IsKeyDown(KEY_D)) {
-            c->rotacao_carro -= 80 * dt;
+            c->rotacao_carro -= speedrotacao * dt;
     }    else if (IsKeyDown(KEY_A)) {
-            c->rotacao_carro += 80 * dt;
+            c->rotacao_carro += speedrotacao * dt;
     }
-}
-    
+}    
+    if(c->speed <= 0){
+        c->angulo_movimento = c-> rotacao_carro;
+    }else {
+        c->angulo_movimento += (c->rotacao_carro - c-> angulo_movimento) * aux *dt;
+    }
 
-    if( c->rotacao_carro == 360){
-        c->rotacao_carro = 0;
-    }
-    
-    float radianos = PI * c->rotacao_carro / 180; 
+    float radianos = PI * c->angulo_movimento / 180.0; 
     c->posx += sinf(radianos) * c->speed * dt;
     c->posy -= cosf(radianos) * c->speed * dt;
+
+   float subtracao = c->rotacao_carro - c->angulo_movimento;
+    if (subtracao < 0) {
+        subtracao = -subtracao;
+    }
+   
+   
+
+    if ((IsKeyDown(KEY_SPACE)) && c->speed > 250) {
+        float radRoda = PI * c->rotacao_carro / 180.;
+        float s = sinf(radRoda);
+        float cs = cosf(radRoda);
+
+        c->rastroEsq[c->indiceRastro].x = c->posx - s * 35 - cs * 18;
+        c->rastroEsq[c->indiceRastro].y = c->posy + cs * 35- s * 18;
+
+        c->rastroDir[c->indiceRastro].x = c->posx - s * 35 + cs * 18;
+        c->rastroDir[c->indiceRastro].y = c->posy + cs * 35 + s * 18;
+
+        c->indiceRastro = (c->indiceRastro + 1) % 100;
+        if (c->totalRastros < 100) {
+            c->totalRastros++;
+        }
+    }
 }
    
+        
+
+//}
+
+
 
 void DesenharCarro(carro c) {
     Rectangle car_rec = {
@@ -89,7 +144,13 @@ void DesenharCarro(carro c) {
         .x = c.xcarro/2,
         .y = c.ycarro/2
     };
+     for (int i = 0; i < c.totalRastros; i++) {
+        DrawCircleV(c.rastroEsq[i], 4.5, Fade(BLACK, 0.45));
+        DrawCircleV(c.rastroDir[i], 4.5, Fade(BLACK, 0.45));
+    };
+
     DrawTexturePro(c.carro_textura, car_texture_rec, car_rec, car_origin, c.rotacao_carro, WHITE);
     //DrawRectanglePro(car_rec, car_origin, c.rotacao_carro, WHITE);
    // DrawRectangle(c.posx, c.posy, c.xcarro, c.ycarro, WHITE);
+ 
 }
