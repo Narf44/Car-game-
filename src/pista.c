@@ -8,10 +8,11 @@ void InicializarPista(Pista *p, char *caminhoVisual, char *caminhoMascara, float
     float w = p->textura.width * escala;
     float h = p->textura.height * escala;
 
-    p->linhaChegada = (Rectangle){5680, 1680, 340, 210};
-    p->checkpoint   = (Rectangle){3569, 450, 200, 400};
+    p->linhaChegada = (Rectangle){1970, 270, 100, 450};
+    p->checkpoint[0] = (Rectangle){3400, 800, 200, 400};
+    p->checkpoint[1] = (Rectangle){2743, 1576, 300, 600};
 
-    p->passouCheckpoint = false;
+    p->checkpoint_atual = 0;
     p->voltas = 1;
     p->totalVoltas = 3;
     p->tempoVoltaAtual = 0.0;
@@ -35,34 +36,45 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
             c->posx = oldX;
             c->posy = oldY;
             c->speed = -c->speed * 0.3;
-        } else if (cor.g > 200 && cor.r < 50 && cor.b < 50) {
-            if (c->speed > 130.0) c->speed = 130.0;
-            else if (c->speed < -30.0) c->speed = -30.0;
-        }
+       } else if (cor.g > 200 && cor.r < 50 && cor.b < 50) {
+            float desaceleracaoGrama = 400.0f; // Quanto maior, mais rápido ele freia na grama
+
+        if (c->speed > 130.0f) {
+            c->speed -= desaceleracaoGrama * dt;
+        if (c->speed < 130.0f) c->speed = 130.0f; // Garante que não passe do limite mínimo da grama
+    } 
+        else if (c->speed < -30.0f) {
+            c->speed += desaceleracaoGrama * dt;
+        if (c->speed > -30.0f) c->speed = -30.0f;
+    }
+}
     }
 
     Vector2 centroCarro = { c->posx, c->posy };
 
-    if (CheckCollisionPointRec(centroCarro, p->checkpoint)) {
-        p->passouCheckpoint = true;
-    }
+    int totalcheckpoints = 2;
 
-    if (p->passouCheckpoint && CheckCollisionPointRec(centroCarro, p->linhaChegada)) {
-        if (p->melhorVolta == 0.0 || p->tempoVoltaAtual < p->melhorVolta) {
-            p->melhorVolta = p->tempoVoltaAtual;
+    if(p->checkpoint_atual < totalcheckpoints){
+        if (CheckCollisionPointRec(centroCarro, p->checkpoint[p->checkpoint_atual])) {
+            p->checkpoint_atual += 1 ;
         }
-
-        p->tempoVoltaAtual = 0.0;
-        p->passouCheckpoint = false;
-        p->voltas++;
     }
-}
+    if (p->checkpoint_atual == totalcheckpoints && CheckCollisionPointRec(centroCarro, p->linhaChegada)) {
+        if (p->melhorVolta == 0.0 || p->tempoVoltaAtual < p->melhorVolta) {
+                p->melhorVolta = p->tempoVoltaAtual;
+            }
+
+            p->tempoVoltaAtual = 0.0;
+            p->checkpoint_atual = 0;
+            p->voltas++;
+        }
+    }
 
 void DesenharPista(Pista p) {
     DrawTextureEx(p.textura, (Vector2){ 0.0, 0.0 }, 0.0, p.escala, WHITE);
 
-     DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
-     DrawRectangleLinesEx(p.checkpoint, 4.0, BLUE);   //aqui são os retangulos da chegada
+    // DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
+    // DrawRectangleLinesEx(p.checkpoint[1], 4.0, BLUE);   //aqui são os retangulos da chegada
 }
 
 void DescarregarPista(Pista *p) {

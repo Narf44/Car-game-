@@ -7,6 +7,7 @@
 typedef enum {
     INICIO,
     CORRENDO,
+    PAUSADO,
     FIM_CORRIDA,
     SAIR
 } ESTADO;
@@ -26,13 +27,13 @@ int main(void) {
     Sound sommotor = LoadSound("Assets/Sons/engine_heavy_loop.wav");
 
     InicializarCarro(&car1, larguraTela, alturaTela);
-    InicializarPista(&pista1, "Assets/PNG/pista.png", "Assets/PNG/pista_mascara.png", 2.0);
+    InicializarPista(&pista1, "Assets/PNG/pista1.png", "Assets/PNG/mascarapista.png", 2.0);
     
 
     //carro tá bugado na largada, apontando pra cima 
-    float largadaX = 5826;      
-    float largadaY = 1928;      
-    float largadaAngulo = 41;  
+    float largadaX = 1865;      
+    float largadaY = 412;      
+    float largadaAngulo = 89;  
 
      
     car1.posx = largadaX;
@@ -115,11 +116,15 @@ int main(void) {
                 DesenharCarro(car1);
                 EndMode2D();
 
+                if(IsKeyPressed(KEY_P)){
+                    estadoatual = PAUSADO;
+                }
+                
                 if(largada > 0){
                     int numero = (int)largada + 1;
                     DrawText(TextFormat("%d", numero), larguraTela /2 - 20, alturaTela / 2 -50, 100, YELLOW);
                 }
-               //descobrir as posições  DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
+             //  DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
 
                // Converte car1.speed para uma escala de km/h (ajuste o 0.45f para calibrar o topo de velocidade)
                 int kmh = car1.speed * 0.243;
@@ -155,7 +160,7 @@ int main(void) {
 
                             pista1.voltas = 1;
                             pista1.tempoVoltaAtual = 0;
-                            pista1.passouCheckpoint = false;
+                            pista1.checkpoint_atual = 0;
                             car1.totalRastros = 0;
                             car1.indiceRastro = 0;
                             largada = 3;
@@ -172,8 +177,36 @@ int main(void) {
                 
             }
        
-        EndDrawing();
-    }
+            if(estadoatual == PAUSADO){
+                    StopSound(sommotor);
+                    DrawText("PAUSE!", larguraTela /2 - 180, 220, 40, YELLOW);
+                    DrawText("Pressione 'ENTER' para retomar a corrida ou 'R' para reiniciar",larguraTela/4, alturaTela/4, 20, WHITE);
+                        
+                    if(IsKeyPressed(KEY_ENTER)){
+                         estadoatual = CORRENDO;
+                        }
+
+                    if(IsKeyPressed(KEY_R)){
+                        car1.posx = largadaX;
+                        car1.posy = largadaY;
+                        car1.rotacao_carro = largadaAngulo;
+                        car1.speed = 0.0;
+                        car1.angulo_movimento = car1.rotacao_carro;
+
+                        pista1.voltas = 1;
+                        pista1.tempoVoltaAtual = 0;
+                        pista1.checkpoint_atual = 0;
+                        car1.totalRastros = 0;
+                        car1.indiceRastro = 0;
+                        largada = 3;
+
+                        estadoatual = CORRENDO;
+                        }
+                }
+    
+
+            EndDrawing();
+        }
 
     CloseWindow();
     return 0;

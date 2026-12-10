@@ -11,8 +11,8 @@ typedef struct {
     float escala;
 
     Rectangle linhaChegada;
-    Rectangle checkpoint;
-    bool passouCheckpoint;
+    Rectangle checkpoint[5];
+    int checkpoint_atual;
 
     int voltas;
     int totalVoltas;
