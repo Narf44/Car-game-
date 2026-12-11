@@ -11,8 +11,7 @@ typedef struct {
     float escala;
 
     Rectangle linhaChegada;
-    Rectangle checkpoint[5];
-    int checkpoint_atual;
+    Rectangle checkpoint[17];
 
     int voltas;
     int totalVoltas;
@@ -22,7 +21,9 @@ typedef struct {
 
 void InicializarPista(Pista *p, char *caminhoVisual, char *caminhoMascara, float escala);
 void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt);
-void DesenharPista(Pista p);
+void DesenharPista(Pista p, carro c);
 void DescarregarPista(Pista *p);
+
+void AtualizarBot(carro *bot, Pista p, float velMaxima,int desvio, float dt);
 
 #endif

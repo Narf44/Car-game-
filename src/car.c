@@ -2,22 +2,25 @@
 #include <math.h>
 extern float largada;
 
-void InicializarCarro(carro *c, int larguraTela, int alturaTela) {
+void InicializarCarro(carro *c, char *caminhocarro, int largadax, int largaday, float angulo) {
     c->xcarro = 60;
     c->ycarro = 100;
-    c->posx = 5840;
-    c->posy = 1770;
+    c->posx = largadax;
+    c->posy = largaday;
     c->speed = 0;
-    c->rotacao_carro = 0;
+    c->rotacao_carro = angulo;
     c->aumentospeed = 0;
     c->acelera_re = 40;
     c->diminuirspeed = 500;
-    c->carro_textura = LoadTexture("Assets/PNG/Cars/car_black_2.png");
+    c->carro_textura = LoadTexture(caminhocarro);
     c->angulo_movimento = c-> rotacao_carro;
     c->drift = false;   
     
     c->indiceRastro = 0;
     c->totalRastros = 0;
+    
+    c->voltas = 1;
+    c->checkpoint_atual = 0;
 }
 
 void AtualizarCarro(carro *c, float dt) {

@@ -15,7 +15,8 @@ typedef struct {
     float diminuirspeed;
     float acelera_re;
     Texture2D carro_textura;
-    
+    char caminhocarro[100];
+
     float angulo_movimento;
     bool drift;
     
@@ -23,9 +24,12 @@ typedef struct {
     Vector2 rastroDir[100];
     int indiceRastro;
     int totalRastros;
+    
+    int checkpoint_atual;
+    int voltas;
 } carro;
 
-void InicializarCarro(carro *c, int larguraTela, int alturaTela);
+void InicializarCarro(carro *c, char *caminhocarro, int largadax, int largaday, float angulo);
 void AtualizarCarro(carro *c, float dt);
 void DesenharCarro(carro c);
 
