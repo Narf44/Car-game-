@@ -32,5 +32,6 @@ typedef struct {
 void InicializarCarro(carro *c, char *caminhocarro, int largadax, int largaday, float angulo);
 void AtualizarCarro(carro *c, float dt);
 void DesenharCarro(carro c);
+void ColidirCarros(carro *c1, carro *c2, Sound batida);
 
 #endif

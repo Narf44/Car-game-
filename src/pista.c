@@ -123,7 +123,7 @@ void AtualizarBot(carro *bot, Pista p, float velMaxima, int desvio, float dt) {
     }
 
     if (bot->speed < velAlvo) {
-        bot->speed += 200 * dt;
+        bot->speed += 120 * dt;
     } else {
         bot->speed -= 250 * dt;
     }
