@@ -7,6 +7,7 @@
 typedef enum {
     INICIO,
     CORRENDO,
+    SELECAO,
     PAUSADO,
     FIM_CORRIDA,
     SAIR
@@ -43,7 +44,6 @@ int main() {
     
     bool som_da_largada = false;
 
-
     SetSoundVolume(sommotor, 0.2); 
     SetSoundVolume(batida, 0.1);   
     SetSoundVolume(drift, 1.0);
@@ -60,19 +60,29 @@ int main() {
 
     PlayMusicStream(musicamenu);
 
-    float largada_x = 2589;
-    float largada_y = 453;
-    float angulo = 90;
+    Texture2D painelpista1 = LoadTexture("Assets/PNG/Circuito_pista.png");
+    Texture2D painelpista2 = LoadTexture("Assets/PNG/pista2_rally.png"); 
+
+    InicializarPista(&pista1, 1, 4.0);
+
+    int largada_x = pista1.largadaJogador.x;
+    int largada_y = pista1.largadaJogador.y;
+    float angulo = pista1.anguloLargada;
 
     InicializarCarro(&car1, "Assets/PNG/Cars/car_black_2.png", largada_x, largada_y, angulo);
-    InicializarPista(&pista1, "Assets/PNG/Circuito_pista.png", "Assets/PNG/Circuito_mascara.png", 4.0);
     
     float tempo_jogador = 0;
     float tempo_volta_bot[3] = { 0, 0, 0 };
     float melhor_volta_bot[3] = { 0, 0, 0 };
     float tempo_bot[3] = { 0, 0, 0 };
-    float largada_bot_x[3] = { 2479, 2543, 2421 };
-    float largada_bot_y[3] = { 452,  630,  630  };
+
+    int largada_bot_x[3];
+    int largada_bot_y[3];
+
+    for (int i = 0; i < 3; i++) {
+        largada_bot_x[i] = pista1.largadaBots[i].x;
+        largada_bot_y[i] = pista1.largadaBots[i].y;
+    }
 
     carro bots[3];
     InicializarCarro(&bots[0], "Assets/PNG/Cars/car_blue_1.png",        largada_bot_x[0], largada_bot_y[0], 90);
@@ -249,7 +259,7 @@ int main() {
                 DrawText("W/A/S/D: Dirigir  |  ESPACO: Drift  |  P: Pausar", 390, 700, 20, LIGHTGRAY);
 
                 if (mouse_por_cima && IsMouseButtonPressed(MOUSE_LEFT_BUTTON) || IsKeyPressed(KEY_ENTER)) {
-                    estadoatual = CORRENDO;
+                    estadoatual = SELECAO;
                 }
                 
                 if(mouse_botao_sair && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
@@ -257,6 +267,122 @@ int main() {
                 }
             }
 
+            if (estadoatual == SELECAO) {
+                ShowCursor();
+                UpdateMusicStream(musicamenu);
+
+                Rectangle mapa1 = {240, 220, 340, 320};
+                Rectangle mapa2 = {700, 220, 340, 320};
+                Rectangle botao_voltar = {515, 610, 250, 50};
+
+                bool mapa1_mouse = CheckCollisionPointRec(mouse, mapa1);
+                bool mapa2_mouse = CheckCollisionPointRec(mouse, mapa2);
+                bool botao_voltar2 = CheckCollisionPointRec(mouse, botao_voltar);
+
+                DrawText("SELECIONE A PISTA", 420, 110, 45, YELLOW);
+
+                // Cartão Pista 1
+                DrawRectangleRec(mapa1, mapa1_mouse ? GOLD : YELLOW);
+                DrawRectangleLinesEx(mapa1, 3, WHITE);
+                DrawTextureEx(painelpista1, (Vector2){265, 240}, 0.0, 0.14, WHITE);
+                DrawText("PISTA 1", 358, 485, 28, BLACK);
+
+                // Cartão Pista 2
+                DrawRectangleRec(mapa2, mapa2_mouse ? GOLD : YELLOW);
+                DrawRectangleLinesEx(mapa2, 3, WHITE);
+                DrawTextureEx(painelpista2, (Vector2){725, 240}, 0.0, 0.14, WHITE);
+                DrawText("PISTA 2", 815, 485, 28, BLACK);
+
+                // Botão Voltar
+                DrawRectangleRec(botao_voltar, botao_voltar2 ? GOLD : YELLOW);
+                DrawRectangleLinesEx(botao_voltar, 3, WHITE);
+                DrawText("VOLTAR", 590, 622, 26, BLACK);
+
+                if (mapa1_mouse && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
+                    DescarregarPista(&pista1);
+                    InicializarPista(&pista1, 1, 4.0);
+
+                    largada_x = pista1.largadaJogador.x;
+                    largada_y = pista1.largadaJogador.y;
+                    angulo = pista1.anguloLargada;
+
+                    car1.posx = largada_x;
+                    car1.posy = largada_y;
+                    car1.rotacao_carro = angulo;
+                    car1.angulo_movimento = angulo;
+                    car1.speed = 0;
+                    car1.voltas = 1;
+                    car1.checkpoint_atual = 0;
+                    car1.totalRastros = 0;
+                    car1.indiceRastro = 0;
+
+                    tempo_jogador = 0;
+
+                    for (int i = 0; i < 3; i++) {
+                        largada_bot_x[i] = pista1.largadaBots[i].x;
+                        largada_bot_y[i] = pista1.largadaBots[i].y;
+                        bots[i].posx = largada_bot_x[i];
+                        bots[i].posy = largada_bot_y[i];
+                        bots[i].rotacao_carro = angulo;
+                        bots[i].speed = 0;
+                        bots[i].voltas = 1;
+                        bots[i].checkpoint_atual = 0;
+                        checkpoint_anterios_dos_bot[i] = 0;
+                        tempo_volta_bot[i] = 0;
+                        melhor_volta_bot[i] = 0;
+                        tempo_bot[i] = 0;
+                    }
+
+                    largada = 3;
+                    som_da_largada = false;
+                    estadoatual = CORRENDO;
+                }
+
+                if (mapa2_mouse && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
+                    DescarregarPista(&pista1);
+                    InicializarPista(&pista1, 2, 4.0);
+
+                    largada_x = pista1.largadaJogador.x;
+                    largada_y = pista1.largadaJogador.y;
+                    angulo = pista1.anguloLargada;
+
+                    car1.posx = largada_x;
+                    car1.posy = largada_y;
+                    car1.rotacao_carro = angulo;
+                    car1.angulo_movimento = angulo;
+                    car1.speed = 0;
+                    car1.voltas = 1;
+                    car1.checkpoint_atual = 0;
+                    car1.totalRastros = 0;
+                    car1.indiceRastro = 0;
+
+                    tempo_jogador = 0;
+
+                    for (int i = 0; i < 3; i++) {
+                        largada_bot_x[i] = pista1.largadaBots[i].x;
+                        largada_bot_y[i] = pista1.largadaBots[i].y;
+                        bots[i].posx = largada_bot_x[i];
+                        bots[i].posy = largada_bot_y[i];
+                        bots[i].rotacao_carro = angulo;
+                        bots[i].speed = 0;
+                        bots[i].voltas = 1;
+                        bots[i].checkpoint_atual = 0;
+                        checkpoint_anterios_dos_bot[i] = 0;
+                        tempo_volta_bot[i] = 0;
+                        melhor_volta_bot[i] = 0;
+                        tempo_bot[i] = 0;
+                    }
+
+                    largada = 3;
+                    som_da_largada = false;
+                    estadoatual = CORRENDO;
+                }
+
+                if ((botao_voltar2 && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) || IsKeyPressed(KEY_BACKSPACE)) {
+                    estadoatual = INICIO;
+                }
+            }
+            
             if (estadoatual == CORRENDO) {
                 if (!IsCursorHidden()) {
                     HideCursor();
@@ -550,7 +676,6 @@ int main() {
     CloseWindow();
     return 0;
 }
-
 
 /*
 =========================================================================

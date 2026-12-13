@@ -1,37 +1,63 @@
 #include "pista.h"
 #include <math.h>
 
-void InicializarPista(Pista *p, int numero_pista char *caminho, char *caminhoMascara, float escala) {
-    p->textura = LoadTexture(caminhoVisual);
-    p->mascara = LoadImage(caminhoMascara);
-    p->escala = escala;
-
-    float w = p->textura.width * escala;
-    float h = p->textura.height * escala;
-
-    p->linhaChegada = (Rectangle){2670, 350, 100, 450};
-    p->checkpoint[0] = (Rectangle){4897, 292, 100, 550};
-    p->checkpoint[1] = (Rectangle){7085, 407, 100, 550};
-    p->checkpoint[2] = (Rectangle){7376, 1325, 550, 100};
-    p->checkpoint[3] = (Rectangle){7353, 2054, 550, 100};
-    p->checkpoint[4] = (Rectangle){7062, 2580, 100, 550};
-    p->checkpoint[5] = (Rectangle){6403, 2528, 100, 550};
-    p->checkpoint[6] = (Rectangle){5249, 2522, 100, 550};
-    p->checkpoint[7] = (Rectangle){4612, 3547, 550, 100};
-    p->checkpoint[8] = (Rectangle){4879, 4428, 550, 100};
-    p->checkpoint[9] = (Rectangle){3404, 5021, 100, 550};
-    p->checkpoint[10] = (Rectangle){1747, 4710, 100, 550};
-    p->checkpoint[11] = (Rectangle){725, 4128, 550, 100};
-    p->checkpoint[12] = (Rectangle){1153, 3207, 550, 100};
-    p->checkpoint[13] = (Rectangle){317, 2227, 550, 100};
-    p->checkpoint[14] = (Rectangle){316, 1586, 550, 100};
-    p->checkpoint[15] = (Rectangle){1258, 429, 100, 550};
-    p->checkpoint[16] = (Rectangle){2017, 287, 100, 550};
-
+void InicializarPista(Pista *p, int numero_pista, float escala) {
+  
     p->voltas = 1;
     p->totalVoltas = 3;
     p->tempoVoltaAtual = 0.0;
     p->melhorVolta = 0.0;
+    p->escala = escala;
+
+if (numero_pista == 1) {
+        p->textura = LoadTexture("Assets/PNG/Circuito_pista.png");
+        p->mascara = LoadImage("Assets/PNG/Circuito_mascara.png");
+
+        p->largadaJogador = (Vector2){ 2589, 453 };
+        p->anguloLargada = 90;
+        p->largadaBots[0] = (Vector2){ 2479, 452 };
+        p->largadaBots[1] = (Vector2){ 2543, 630 };
+        p->largadaBots[2] = (Vector2){ 2421, 630 };
+
+        p->linhaChegada = (Rectangle){ 2670, 350, 100, 450 };
+        
+        p->totalCheckpoints = 17;
+        p->checkpoint[p->totalCheckpoints];
+
+        p->checkpoint[0] = (Rectangle){4897, 292, 100, 550};
+        p->checkpoint[1] = (Rectangle){7085, 407, 100, 550};
+        p->checkpoint[2] = (Rectangle){7376, 1325, 550, 100};
+        p->checkpoint[3] = (Rectangle){7353, 2054, 550, 100};
+        p->checkpoint[4] = (Rectangle){7062, 2580, 100, 550};
+        p->checkpoint[5] = (Rectangle){6403, 2528, 100, 550};
+        p->checkpoint[6] = (Rectangle){5249, 2522, 100, 550};
+        p->checkpoint[7] = (Rectangle){4612, 3547, 550, 100};
+        p->checkpoint[8] = (Rectangle){4879, 4428, 550, 100};
+        p->checkpoint[9] = (Rectangle){3404, 5021, 100, 550};
+        p->checkpoint[10] = (Rectangle){1747, 4710, 100, 550};
+        p->checkpoint[11] = (Rectangle){725, 4128, 550, 100};
+        p->checkpoint[12] = (Rectangle){1153, 3207, 550, 100};
+        p->checkpoint[13] = (Rectangle){317, 2227, 550, 100};
+        p->checkpoint[14] = (Rectangle){316, 1586, 550, 100};
+        p->checkpoint[15] = (Rectangle){1258, 429, 100, 550};
+        p->checkpoint[16] = (Rectangle){2017, 287, 100, 550};
+
+    } else if (numero_pista == 2) {
+        p->textura = LoadTexture("Assets/PNG/pista2_rally.png");
+        p->mascara = LoadImage("Assets/PNG/Circuito_mascarapista2.png");
+
+        p->largadaJogador = (Vector2){ 1000, 500 };
+        p->anguloLargada = 90;
+        p->largadaBots[0] = (Vector2){ 900, 500 };
+        p->largadaBots[1] = (Vector2){ 950, 620 };
+        p->largadaBots[2] = (Vector2){ 850, 620 };
+
+        p->linhaChegada = (Rectangle){ 1100, 400, 100, 450 };
+        p->totalCheckpoints = 10; // quantidade de checkpoints da pista 2
+        p->checkpoint[0] = (Rectangle){ /* x, y, w, h */ };
+        // ... demais checkpoints da pista 2 ...
+    }
+
 }
 
 void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {

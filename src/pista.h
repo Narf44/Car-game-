@@ -11,23 +11,24 @@ typedef struct {
     float escala;
 
     Rectangle linhaChegada;
-    Rectangle checkpoint[17];
+    Rectangle checkpoint[25];
+    int totalCheckpoints;
 
     int voltas;
     int totalVoltas;
     float tempoVoltaAtual;
     float melhorVolta;
-    Vector2 Largada_Jogador;
-    Vector2 largada_bots[3];
-    int angulo_largada;
 
+    Vector2 largadaJogador;
+    Vector2 largadaBots[3];
+    float anguloLargada;
 } Pista;
 
-void InicializarPista(Pista *p, int numero_pista, char *caminho, char *caminhoMascara, float escala);
+void InicializarPista(Pista *p, int numeroPista, float escala);
 void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt);
 void DesenharPista(Pista p, carro c);
 void DescarregarPista(Pista *p);
 
-void AtualizarBot(carro *bot, Pista p, float velMaxima,int desvio, float dt);
+void AtualizarBot(carro *bot, Pista p, float velMaxima, int desvio, float dt);
 
 #endif
