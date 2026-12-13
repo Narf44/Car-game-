@@ -1,7 +1,7 @@
 #include "pista.h"
 #include <math.h>
 
-void InicializarPista(Pista *p, char *caminhoVisual, char *caminhoMascara, float escala) {
+void InicializarPista(Pista *p, int numero_pista char *caminho, char *caminhoMascara, float escala) {
     p->textura = LoadTexture(caminhoVisual);
     p->mascara = LoadImage(caminhoMascara);
     p->escala = escala;

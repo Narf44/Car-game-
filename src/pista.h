@@ -17,9 +17,13 @@ typedef struct {
     int totalVoltas;
     float tempoVoltaAtual;
     float melhorVolta;
+    Vector2 Largada_Jogador;
+    Vector2 largada_bots[3];
+    int angulo_largada;
+
 } Pista;
 
-void InicializarPista(Pista *p, char *caminhoVisual, char *caminhoMascara, float escala);
+void InicializarPista(Pista *p, int numero_pista, char *caminho, char *caminhoMascara, float escala);
 void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt);
 void DesenharPista(Pista p, carro c);
 void DescarregarPista(Pista *p);
