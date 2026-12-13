@@ -10,23 +10,23 @@ void InicializarPista(Pista *p, char *caminhoVisual, char *caminhoMascara, float
     float h = p->textura.height * escala;
 
     p->linhaChegada = (Rectangle){2670, 350, 100, 450};
-    p->checkpoint[0] = (Rectangle){7038, 475, 200, 400};
-    p->checkpoint[1] = (Rectangle){7446, 1295, 600, 200};
-    p->checkpoint[2] = (Rectangle){7384, 2048, 600, 200};
-    p->checkpoint[3] = (Rectangle){7039, 2672, 200, 600};
-    p->checkpoint[4] = (Rectangle){6239, 2557, 200, 600};
-    p->checkpoint[5] = (Rectangle){5082, 2556, 200, 600};
-    p->checkpoint[6] = (Rectangle){4642, 3529, 600, 200};
-    p->checkpoint[7] = (Rectangle){4924, 4380, 600, 200};
-    p->checkpoint[8] = (Rectangle){4306, 4932, 200, 600};
-    p->checkpoint[9] = (Rectangle){1678, 4790, 200, 600};
-    p->checkpoint[10] = (Rectangle){800, 4110, 600, 200};
-    p->checkpoint[11] = (Rectangle){1201, 3163, 600, 100};
-    p->checkpoint[12] = (Rectangle){348, 2229, 500, 100};
-      p->checkpoint[13] = (Rectangle){364, 1422, 600, 200};
-    p->checkpoint[14] = (Rectangle){977, 612, 200, 600};
-    p->checkpoint[15] = (Rectangle){1092, 544, 200, 600};
-    p->checkpoint[16] = (Rectangle){2173, 354, 200, 600};
+    p->checkpoint[0] = (Rectangle){4897, 292, 100, 550};
+    p->checkpoint[1] = (Rectangle){7085, 407, 100, 550};
+    p->checkpoint[2] = (Rectangle){7376, 1325, 550, 100};
+    p->checkpoint[3] = (Rectangle){7353, 2054, 550, 100};
+    p->checkpoint[4] = (Rectangle){7062, 2580, 100, 550};
+    p->checkpoint[5] = (Rectangle){6403, 2528, 100, 550};
+    p->checkpoint[6] = (Rectangle){5249, 2522, 100, 550};
+    p->checkpoint[7] = (Rectangle){4612, 3547, 550, 100};
+    p->checkpoint[8] = (Rectangle){4879, 4428, 550, 100};
+    p->checkpoint[9] = (Rectangle){3404, 5021, 100, 550};
+    p->checkpoint[10] = (Rectangle){1747, 4710, 100, 550};
+    p->checkpoint[11] = (Rectangle){725, 4128, 550, 100};
+    p->checkpoint[12] = (Rectangle){1153, 3207, 550, 100};
+    p->checkpoint[13] = (Rectangle){317, 2227, 550, 100};
+    p->checkpoint[14] = (Rectangle){316, 1586, 550, 100};
+    p->checkpoint[15] = (Rectangle){1258, 429, 100, 550};
+    p->checkpoint[16] = (Rectangle){2017, 287, 100, 550};
 
     p->voltas = 1;
     p->totalVoltas = 3;
@@ -49,16 +49,16 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
         if (cor.r > 200 && cor.g < 50 && cor.b < 50) {
             c->posx = oldX;
             c->posy = oldY;
-            c->speed = -c->speed * 0.3f;
+            c->speed = -c->speed * 0.3;
         } else if (cor.g > 200 && cor.r < 50 && cor.b < 50) {
-            float desaceleracaoGrama = 400.0f;
+            float desaceleracaoGrama = 400;
 
-            if (c->speed > 130.0f) {
+            if (c->speed > 130) {
                 c->speed -= desaceleracaoGrama * dt;
-                if (c->speed < 130.0f) c->speed = 130.0f;
-            } else if (c->speed < -30.0f) {
+                if (c->speed < 130) c->speed = 130;
+            } else if (c->speed < -30) {
                 c->speed += desaceleracaoGrama * dt;
-                if (c->speed > -30.0f) c->speed = -30.0f;
+                if (c->speed > -30) c->speed = -30;
             }
         }
     }

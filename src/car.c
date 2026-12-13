@@ -156,7 +156,7 @@ void DesenharCarro(carro c) {
 }
 
 #include "car.h"
-#include <raymath.h> // traz Vector2Distance, Vector2Subtract, Vector2Normalize, Vector2Scale
+#include <raymath.h> 
 
 void ColidirCarros(carro *c1, carro *c2, Sound batida) {
     Vector2 p1 = { c1->posx, c1->posy };
@@ -167,12 +167,12 @@ void ColidirCarros(carro *c1, carro *c2, Sound batida) {
         float dist = Vector2Distance(p1, p2);
         if (dist <= 0.1) return;
 
-        // Toca o som da batida sempre que encostar
+        
         if (batida.frameCount > 0 && !IsSoundPlaying(batida)) {
             PlaySound(batida);
         }
 
-        // Empurra cada carro metade para fora para não grudar
+    
         Vector2 direcao = Vector2Normalize(Vector2Subtract(p2, p1));
         float sobreposicao = (raio * 2) - dist;
 
@@ -181,7 +181,7 @@ void ColidirCarros(carro *c1, carro *c2, Sound batida) {
         c2->posx += direcao.x * (sobreposicao * 0.5);
         c2->posy += direcao.y * (sobreposicao * 0.5);
 
-        // Só iguala a velocidade se bater forte
+        
         float dif = c1->speed - c2->speed;
         if (dif < 0) {
             dif = -dif;
