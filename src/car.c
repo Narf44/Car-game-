@@ -53,7 +53,7 @@ void AtualizarCarro(carro *c, float dt) {
         }
         
     } else {
-        // Desaceleração natural
+        
         if (c->speed > 0) {
             c->speed -= 50 * dt;
             if (c->speed < 0) c->speed = 0;
@@ -80,7 +80,7 @@ void AtualizarCarro(carro *c, float dt) {
         speedrotacao = 80;
         aux = 5.2;
         }
-    // Movimento lateral (multiplicado por dt para ficar suave em qualquer PC)
+    
     if(c->speed > 15 && largada <=0) {
     if (IsKeyDown(KEY_D)) {
         c->rotacao_carro += speedrotacao * dt;

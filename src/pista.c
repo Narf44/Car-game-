@@ -44,18 +44,39 @@ if (numero_pista == 1) {
 
     } else if (numero_pista == 2) {
         p->textura = LoadTexture("Assets/PNG/pista2_rally.png");
-        p->mascara = LoadImage("Assets/PNG/Circuito_mascarapista2.png");
+        p->mascara = LoadImage("Assets/PNG/mascarapista2.png");
 
-        p->largadaJogador = (Vector2){ 1000, 500 };
-        p->anguloLargada = 90;
-        p->largadaBots[0] = (Vector2){ 900, 500 };
-        p->largadaBots[1] = (Vector2){ 950, 620 };
-        p->largadaBots[2] = (Vector2){ 850, 620 };
+        p->largadaJogador = (Vector2){7264, 3472};
+        p->anguloLargada = -199;
+        p->largadaBots[0] = (Vector2){ 7225, 3358};
+        p->largadaBots[1] = (Vector2){7044 , 3486};
+        p->largadaBots[2] = (Vector2){7006, 3371};
 
-        p->linhaChegada = (Rectangle){ 1100, 400, 100, 450 };
-        p->totalCheckpoints = 10; // quantidade de checkpoints da pista 2
-        p->checkpoint[0] = (Rectangle){ /* x, y, w, h */ };
-        // ... demais checkpoints da pista 2 ...
+        p->linhaChegada = (Rectangle){ 6938, 3686, 550, 100 };
+        p->totalCheckpoints = 23; 
+        p->checkpoint[0] = (Rectangle){7209, 4814, 550, 100 };
+        p->checkpoint[1] = (Rectangle){6730, 5236, 100, 550};
+        p->checkpoint[2] = (Rectangle){4937, 6387, 100, 550};
+        p->checkpoint[3] = (Rectangle){3340, 6731, 100, 550};
+        p->checkpoint[4] = (Rectangle){2063, 6197, 100, 550};
+        p->checkpoint[5] = (Rectangle){1223, 5882, 550, 100};
+        p->checkpoint[6] = (Rectangle){1512, 4250, 550, 100};
+        p->checkpoint[7] = (Rectangle){1803, 3587, 550, 100};
+        p->checkpoint[8] = (Rectangle){1916, 3452, 550, 100};
+        p->checkpoint[9] = (Rectangle){2050, 3119, 100, 550};
+        p->checkpoint[10] = (Rectangle){1909, 3091, 100, 550};
+        p->checkpoint[11] = (Rectangle){917, 3039, 100, 550};
+        p->checkpoint[12] = (Rectangle){753, 2989, 100, 550};
+        p->checkpoint[13] = (Rectangle){361, 2931, 550, 100};
+        p->checkpoint[14] = (Rectangle){875, 2226, 100, 550};
+        p->checkpoint[15] = (Rectangle){2735, 518, 100, 550};
+        p->checkpoint[16] = (Rectangle){3607, 335, 100, 550};
+        p->checkpoint[17] = (Rectangle){7255, 1268, 100, 550};
+        p->checkpoint[18] = (Rectangle){7706, 1453, 100, 550};
+        p->checkpoint[19] = (Rectangle){7469, 1714, 550, 100};
+        p->checkpoint[20] = (Rectangle){6979, 2064, 100, 550};
+        p->checkpoint[21] = (Rectangle){6731, 2371, 550, 100};
+        p->checkpoint[22] = (Rectangle){6867, 3323, 550, 100};
     }
 
 }
@@ -90,15 +111,14 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
     }
 
     Vector2 centroCarro = { c->posx, c->posy };
-    int totalcheckpoints = 17;
 
-    if (c->checkpoint_atual < totalcheckpoints) {
+    if (c->checkpoint_atual < p->totalCheckpoints) {
         if (CheckCollisionPointRec(centroCarro, p->checkpoint[c->checkpoint_atual])) {
             c->checkpoint_atual += 1;
         }
     }
 
-    if (c->checkpoint_atual == totalcheckpoints && CheckCollisionPointRec(centroCarro, p->linhaChegada)) {
+    if (c->checkpoint_atual == p->totalCheckpoints && CheckCollisionPointRec(centroCarro, p->linhaChegada)) {
         c->checkpoint_atual = 0;
         c->voltas++;
     }
@@ -108,8 +128,8 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
 void DesenharPista(Pista p, carro c) {
     DrawTextureEx(p.textura, (Vector2){ 0.0, 0.0 }, 0.0, p.escala, WHITE);
 
-     DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
-     DrawRectangleLinesEx(p.checkpoint[c.checkpoint_atual], 4.0, BLUE);
+    // DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
+    // DrawRectangleLinesEx(p.checkpoint[c.checkpoint_atual], 4.0, BLUE);
 
  
 }
@@ -121,28 +141,28 @@ void DescarregarPista(Pista *p) {
 
 
 void AtualizarBot(carro *bot, Pista p, float velMaxima, int desvio, float dt) {
-    // 1. Escolhe o alvo (checkpoint atual ou linha de chegada)
+    
     Rectangle alvo;
-    if (bot->checkpoint_atual < 17) {
+    if (bot->checkpoint_atual < p.totalCheckpoints) {
         alvo = p.checkpoint[bot->checkpoint_atual];
     } else {
         alvo = p.linhaChegada;
     }
 
-    // Mira no centro + um desvio diferente para cada bot não andar no mesmo trilho
+    
     float dx = (alvo.x + alvo.width / 2 + desvio) - bot->posx;
     float dy = (alvo.y + alvo.height / 2 + desvio) - bot->posy;
 
-    // 2. Ângulo até o alvo e diferença para a rotação atual (-180 a 180)
+   
     float anguloAlvo = atan2f(dy, dx) * RAD2DEG + 90;
     float diff = anguloAlvo - bot->rotacao_carro;
     while (diff > 180)  diff -= 360;
     while (diff < -180) diff += 360;
 
-    // 3. Vira suavemente
+    
     bot->rotacao_carro += diff * 4 * dt;
 
-    // 4. Acelera (e reduz um pouco se a curva for muito fechada)
+    
     float velAlvo = velMaxima;
     if (diff > 40 || diff < -40) {
         velAlvo = velMaxima * 0.6;
@@ -154,7 +174,7 @@ void AtualizarBot(carro *bot, Pista p, float velMaxima, int desvio, float dt) {
         bot->speed -= 250 * dt;
     }
 
-    // 5. Anda para frente
+   
     float rad = PI * bot->rotacao_carro / 180;
     bot->posx += sinf(rad) * bot->speed * dt;
     bot->posy -= cosf(rad) * bot->speed * dt;

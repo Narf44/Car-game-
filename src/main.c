@@ -95,7 +95,7 @@ int main() {
 
     for (int i = 0; i < 3; i++) {
         desvio_bot[i] = GetRandomValue(-110, 110);
-        velocidade_bot[i] = GetRandomValue(650, 800);
+        velocidade_bot[i] = GetRandomValue(1000, 1000);
     }
 
     struct resultados resultados[4];
@@ -192,18 +192,16 @@ int main() {
                     }
                 }
 
-                // Jogador batendo nos 3 bots
+                
                 for (int i = 0; i < 3; i++) {
                     ColidirCarros(&car1, &bots[i], batida);
                 }
 
-                // Bots batendo entre si
                 ColidirCarros(&bots[0], &bots[1], semsom);
                 ColidirCarros(&bots[0], &bots[2], semsom);
                 ColidirCarros(&bots[1], &bots[2], semsom);
             }
 
-            // Câmera do carro
             float larguraMapa = pista1.textura.width * pista1.escala;
             float alturaMapa  = pista1.textura.height * pista1.escala;
 
@@ -281,19 +279,25 @@ int main() {
 
                 DrawText("SELECIONE A PISTA", 420, 110, 45, YELLOW);
 
-                // Cartão Pista 1
                 DrawRectangleRec(mapa1, mapa1_mouse ? GOLD : YELLOW);
                 DrawRectangleLinesEx(mapa1, 3, WHITE);
                 DrawTextureEx(painelpista1, (Vector2){265, 240}, 0.0, 0.14, WHITE);
                 DrawText("PISTA 1", 358, 485, 28, BLACK);
 
-                // Cartão Pista 2
                 DrawRectangleRec(mapa2, mapa2_mouse ? GOLD : YELLOW);
                 DrawRectangleLinesEx(mapa2, 3, WHITE);
-                DrawTextureEx(painelpista2, (Vector2){725, 240}, 0.0, 0.14, WHITE);
+                DrawTexturePro(
+                    painelpista2,
+                    (Rectangle){ 0, 0, (float)painelpista2.width, (float)painelpista2.height },
+                    (Rectangle){ 726, 240, 287, 201 },
+                    (Vector2){ 0, 0 },
+                    0.0,
+                    WHITE
+                    );
+                
                 DrawText("PISTA 2", 815, 485, 28, BLACK);
 
-                // Botão Voltar
+                
                 DrawRectangleRec(botao_voltar, botao_voltar2 ? GOLD : YELLOW);
                 DrawRectangleLinesEx(botao_voltar, 3, WHITE);
                 DrawText("VOLTAR", 590, 622, 26, BLACK);
@@ -395,13 +399,13 @@ int main() {
                     }
                 EndMode2D();
 
-                Vector2 minimap = { 0, 590 };
-                DrawTextureEx(pista1.textura, minimap, 0.0, 0.13, WHITE);
+                //Vector2 minimap = { 0, 590 };
+                //DrawTextureEx(pista1.textura, minimap, 0.0, 0.13, WHITE);
                 
-                DrawCircle(minimap.x + car1.posx * 0.13 / 4, minimap.y + car1.posy * 0.13 / 4, 4, RED);
-                DrawCircle(minimap.x + bots[0].posx * 0.13 / 4, minimap.y + bots[0].posy * 0.13 / 4, 3, BLUE);
-                DrawCircle(minimap.x + bots[1].posx * 0.13 / 4, minimap.y + bots[1].posy * 0.13 / 4, 3, GREEN);
-                DrawCircle(minimap.x + bots[2].posx * 0.13 / 4, minimap.y + bots[2].posy * 0.13 / 4, 3, YELLOW);
+                //DrawCircle(minimap.x + car1.posx * 0.13 / 4, minimap.y + car1.posy * 0.13 / 4, 4, RED);
+                //DrawCircle(minimap.x + bots[0].posx * 0.13 / 4, minimap.y + bots[0].posy * 0.13 / 4, 3, BLUE);
+                //DrawCircle(minimap.x + bots[1].posx * 0.13 / 4, minimap.y + bots[1].posy * 0.13 / 4, 3, GREEN);
+                //DrawCircle(minimap.x + bots[2].posx * 0.13 / 4, minimap.y + bots[2].posy * 0.13 / 4, 3, YELLOW);
 
                 if (IsKeyPressed(KEY_P)) {
                     estadoatual = PAUSADO;
@@ -412,7 +416,7 @@ int main() {
                     DrawText(TextFormat("%d", numero), larguraTela / 2 - 20, alturaTela / 2 - 50, 100, YELLOW);
                 }
 
-                DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
+                //DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
 
                 int kmh = car1.speed * 0.243;
                 if (car1.speed < 0) { 
@@ -426,7 +430,7 @@ int main() {
                 DrawText(TextFormat("%03d", kmh), larguraTela - 175, alturaTela - 78, 42, WHITE);
                 DrawText("KM/H", larguraTela - 80, alturaTela - 62, 20, YELLOW);
 
-                // Estatísticas na tela
+            
                 DrawRectangle(10, 10, 240, 110, BLACK);
                 DrawText(TextFormat("Volta: %d / %d", car1.voltas, pista1.totalVoltas), 20, 20, 22, WHITE);
                 DrawText(TextFormat("Tempo da Volta: %.2f", pista1.tempoVoltaAtual), 20, 52, 22, WHITE);
