@@ -1,5 +1,7 @@
 #include "car.h"
 #include <math.h>
+#include <raymath.h> 
+
 extern float largada;
 
 void InicializarCarro(carro *c, char *caminhocarro, int largadax, int largaday, float angulo) {
@@ -24,7 +26,7 @@ void InicializarCarro(carro *c, char *caminhocarro, int largadax, int largaday, 
 }
 
 void AtualizarCarro(carro *c, float dt) {
-    // Acelerar e frear  
+     
     
     if (IsKeyDown(KEY_W)) {
         c->speed += c->aumentospeed * dt;
@@ -154,9 +156,6 @@ void DesenharCarro(carro c) {
    // DrawRectangle(c.posx, c.posy, c.xcarro, c.ycarro, WHITE);
  
 }
-
-#include "car.h"
-#include <raymath.h> 
 
 void ColidirCarros(carro *c1, carro *c2, Sound batida) {
     Vector2 p1 = { c1->posx, c1->posy };

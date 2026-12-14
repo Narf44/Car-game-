@@ -22,7 +22,6 @@ if (numero_pista == 1) {
         p->linhaChegada = (Rectangle){ 2670, 350, 100, 450 };
         
         p->totalCheckpoints = 17;
-        p->checkpoint[p->totalCheckpoints];
 
         p->checkpoint[0] = (Rectangle){4897, 292, 100, 550};
         p->checkpoint[1] = (Rectangle){7085, 407, 100, 550};

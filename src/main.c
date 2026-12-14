@@ -527,7 +527,7 @@ int main() {
                     for (int i = 0; i < 3; i++) {
                         bots[i].posx = largada_bot_x[i];
                         bots[i].posy = largada_bot_y[i];
-                        bots[i].rotacao_carro = 90;
+                        bots[i].rotacao_carro = angulo;
                         bots[i].speed = 0;
                         bots[i].voltas = 1;
                         bots[i].checkpoint_atual = 0;
@@ -626,7 +626,7 @@ int main() {
                     for (int i = 0; i < 3; i++) {
                         bots[i].posx = largada_bot_x[i];
                         bots[i].posy = largada_bot_y[i];
-                        bots[i].rotacao_carro = 90;
+                        bots[i].rotacao_carro = angulo;
                         bots[i].speed = 0;
                         bots[i].voltas = 1;
                         bots[i].checkpoint_atual = 0;
@@ -659,7 +659,7 @@ int main() {
                     for (int i = 0; i < 3; i++) {
                         bots[i].posx = largada_bot_x[i];
                         bots[i].posy = largada_bot_y[i];
-                        bots[i].rotacao_carro = 90;
+                        bots[i].rotacao_carro = angulo;
                         bots[i].speed = 0;
                         bots[i].voltas = 1;
                         bots[i].checkpoint_atual = 0;
