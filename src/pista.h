@@ -18,6 +18,7 @@ typedef struct {
     int totalVoltas;
     float tempoVoltaAtual;
     float melhorVolta;
+    int numeroPista;
 
     Vector2 largadaJogador;
     Vector2 largadaBots[3];

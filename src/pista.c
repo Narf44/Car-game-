@@ -8,6 +8,7 @@ void InicializarPista(Pista *p, int numero_pista, float escala) {
     p->tempoVoltaAtual = 0.0;
     p->melhorVolta = 0.0;
     p->escala = escala;
+    p->numeroPista = numero_pista;
 
 if (numero_pista == 1) {
         p->textura = LoadTexture("Assets/PNG/Circuito_pista.png");
@@ -42,40 +43,34 @@ if (numero_pista == 1) {
         p->checkpoint[16] = (Rectangle){2017, 287, 100, 550};
 
     } else if (numero_pista == 2) {
-        p->textura = LoadTexture("Assets/PNG/pista2_rally.png");
-        p->mascara = LoadImage("Assets/PNG/mascarapista2.png");
+        p->textura = LoadTexture("Assets/PNG/novapista_2.png");
+        p->mascara = LoadImage("Assets/PNG/mascara_novapista2.png");
+        p->escala = 1.5;
+        
 
-        p->largadaJogador = (Vector2){7264, 3472};
-        p->anguloLargada = -199;
-        p->largadaBots[0] = (Vector2){ 7225, 3358};
-        p->largadaBots[1] = (Vector2){7044 , 3486};
-        p->largadaBots[2] = (Vector2){7006, 3371};
+        p->largadaJogador = (Vector2){1275, 526};
+        p->anguloLargada = -90;
+        p->largadaBots[0] = (Vector2){ 1445, 526};
+        p->largadaBots[1] = (Vector2){1275 , 625};
+        p->largadaBots[2] = (Vector2){1445, 625};
 
-        p->linhaChegada = (Rectangle){ 6938, 3686, 550, 100 };
-        p->totalCheckpoints = 23; 
-        p->checkpoint[0] = (Rectangle){7209, 4814, 550, 100 };
-        p->checkpoint[1] = (Rectangle){6730, 5236, 100, 550};
-        p->checkpoint[2] = (Rectangle){4937, 6387, 100, 550};
-        p->checkpoint[3] = (Rectangle){3340, 6731, 100, 550};
-        p->checkpoint[4] = (Rectangle){2063, 6197, 100, 550};
-        p->checkpoint[5] = (Rectangle){1223, 5882, 550, 100};
-        p->checkpoint[6] = (Rectangle){1512, 4250, 550, 100};
-        p->checkpoint[7] = (Rectangle){1803, 3587, 550, 100};
-        p->checkpoint[8] = (Rectangle){1916, 3452, 550, 100};
-        p->checkpoint[9] = (Rectangle){2050, 3119, 100, 550};
-        p->checkpoint[10] = (Rectangle){1909, 3091, 100, 550};
-        p->checkpoint[11] = (Rectangle){917, 3039, 100, 550};
-        p->checkpoint[12] = (Rectangle){753, 2989, 100, 550};
-        p->checkpoint[13] = (Rectangle){361, 2931, 550, 100};
-        p->checkpoint[14] = (Rectangle){875, 2226, 100, 550};
-        p->checkpoint[15] = (Rectangle){2735, 518, 100, 550};
-        p->checkpoint[16] = (Rectangle){3607, 335, 100, 550};
-        p->checkpoint[17] = (Rectangle){7255, 1268, 100, 550};
-        p->checkpoint[18] = (Rectangle){7706, 1453, 100, 550};
-        p->checkpoint[19] = (Rectangle){7469, 1714, 550, 100};
-        p->checkpoint[20] = (Rectangle){6979, 2064, 100, 550};
-        p->checkpoint[21] = (Rectangle){6731, 2371, 550, 100};
-        p->checkpoint[22] = (Rectangle){6867, 3323, 550, 100};
+        p->linhaChegada = (Rectangle){ 1170, 403, 100, 400 };
+        p->totalCheckpoints = 15; 
+        p->checkpoint[0] = (Rectangle){733, 454, 100, 300 };
+        p->checkpoint[1] = (Rectangle){473, 742, 300, 100};
+        p->checkpoint[2] = (Rectangle){494, 2530, 300, 100};
+        p->checkpoint[3] = (Rectangle){811, 2568, 100, 300};
+        p->checkpoint[4] = (Rectangle){3987, 2568, 100, 300};
+        p->checkpoint[5] = (Rectangle){4093, 2513, 300, 100};
+        p->checkpoint[6] = (Rectangle){4110, 766, 300, 100};
+        p->checkpoint[7] = (Rectangle){4065, 447, 100, 300};
+        p->checkpoint[8] = (Rectangle){3768, 727, 300, 100};
+        p->checkpoint[9] = (Rectangle){3780, 1288, 300, 100};
+        p->checkpoint[10] = (Rectangle){3732, 1390, 100, 300};
+        p->checkpoint[11] = (Rectangle){2286, 1384, 100, 300};
+        p->checkpoint[12] = (Rectangle){1952, 1363, 300, 100};
+        p->checkpoint[13] = (Rectangle){1967, 765, 300, 100};
+        p->checkpoint[14] = (Rectangle){1951, 447, 100, 300};
     }
 
 }
@@ -127,8 +122,8 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
 void DesenharPista(Pista p, carro c) {
     DrawTextureEx(p.textura, (Vector2){ 0.0, 0.0 }, 0.0, p.escala, WHITE);
 
-    // DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
-    // DrawRectangleLinesEx(p.checkpoint[c.checkpoint_atual], 4.0, BLUE);
+     DrawRectangleLinesEx(p.linhaChegada, 4.0, GREEN);
+     DrawRectangleLinesEx(p.checkpoint[c.checkpoint_atual], 4.0, BLUE);
 
  
 }
@@ -141,6 +136,7 @@ void DescarregarPista(Pista *p) {
 
 void AtualizarBot(carro *bot, Pista p, float velocidade_bot, int desvio, float dt) {
     
+
     Rectangle alvo;
     if (bot->checkpoint_atual < p.totalCheckpoints) {
         alvo = p.checkpoint[bot->checkpoint_atual];
@@ -161,23 +157,46 @@ void AtualizarBot(carro *bot, Pista p, float velocidade_bot, int desvio, float d
     
     bot->rotacao_carro += diff * 4 * dt;
 
-    
     float speed_final = velocidade_bot;
-    if (diff > 40 || diff < -40) {
-        speed_final = velocidade_bot * 0.6;
+
+    if(p.numeroPista == 1 ){
+
+          if (diff > 40 || diff < -40) {
+            speed_final = velocidade_bot * 0.92;
+        }
+
+
+        if (bot->speed < speed_final && bot->speed <= 200) {
+            bot->speed += 150 * dt;
+        }else if(bot->speed >= 200 && bot->speed <= 700){
+            bot->speed += 100 * dt;    
+        }else if(bot-> speed >= 700 && bot->speed < speed_final){
+            bot->speed += 30 * dt;
+        }else {
+            bot->speed -= 250 * dt;
+        }
     }
 
-    if (bot->speed < speed_final && bot->speed <= 200) {
-        bot->speed += 150 * dt;
-    }else if(bot->speed >= 200 && bot->speed <= 700){
-        bot->speed += 100 * dt;    
-    }else if(bot-> speed >= 700 && bot->speed < speed_final){
-        bot->speed += 30 * dt;
-    }else {
-        bot->speed -= 250 * dt;
+    if(p.numeroPista == 2){
+  
+        speed_final = GetRandomValue(800, 700);
+        desvio = GetRandomValue(50, -50);
+        
+        if (diff > 10 || diff < -10) {
+        speed_final = velocidade_bot * 0.1;
+        }
+
+        if (bot->speed < speed_final && bot->speed <= 200) {
+            bot->speed += 130 * dt;
+        }else if(bot->speed >= 200 && bot->speed <= 700){
+            bot->speed += 70 * dt;    
+        }else if(bot-> speed >= 700 && bot->speed < speed_final){
+            bot->speed += 30 * dt;
+        }else {
+            bot->speed -= 1000 * dt;
+        }
     }
 
-   
     float rad = PI * bot->rotacao_carro / 180;
     bot->posx += sinf(rad) * bot->speed * dt;
     bot->posy -= cosf(rad) * bot->speed * dt;

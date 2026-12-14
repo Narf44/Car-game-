@@ -61,7 +61,7 @@ int main() {
     PlayMusicStream(musicamenu);
 
     Texture2D painelpista1 = LoadTexture("Assets/PNG/Circuito_pista.png");
-    Texture2D painelpista2 = LoadTexture("Assets/PNG/pista2_rally.png"); 
+    Texture2D painelpista2 = LoadTexture("Assets/PNG/novapista_2.png"); 
 
     InicializarPista(&pista1, 1, 4.0);
 
@@ -176,7 +176,7 @@ int main() {
                 }
 
                     if (bots[i].checkpoint_atual != checkpoint_anterios_dos_bot[i]) {
-                        velocidade_bot[i] = GetRandomValue(1000, 1200);
+                        velocidade_bot[i] = GetRandomValue(1000, 1100);
                         desvio_bot[i] = GetRandomValue(-70, 70);
                         checkpoint_anterios_dos_bot[i] = bots[i].checkpoint_atual;
                     }
@@ -442,7 +442,7 @@ int main() {
                     DrawText(TextFormat("%d", numero), larguraTela / 2 - 20, alturaTela / 2 - 50, 100, YELLOW);
                 }
 
-                //DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
+                DrawText(TextFormat("X: %.0f  Y: %.0f  Angulo: %.0f", car1.posx, car1.posy, car1.rotacao_carro), 20, 140, 25, GREEN);
 
                 int kmh = car1.speed * 0.243;
                 if (car1.speed < 0) { 
