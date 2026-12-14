@@ -139,7 +139,7 @@ void DescarregarPista(Pista *p) {
 }
 
 
-void AtualizarBot(carro *bot, Pista p, float velMaxima, int desvio, float dt) {
+void AtualizarBot(carro *bot, Pista p, float velocidade_bot, int desvio, float dt) {
     
     Rectangle alvo;
     if (bot->checkpoint_atual < p.totalCheckpoints) {
@@ -162,14 +162,18 @@ void AtualizarBot(carro *bot, Pista p, float velMaxima, int desvio, float dt) {
     bot->rotacao_carro += diff * 4 * dt;
 
     
-    float velAlvo = velMaxima;
+    float speed_final = velocidade_bot;
     if (diff > 40 || diff < -40) {
-        velAlvo = velMaxima * 0.6;
+        speed_final = velocidade_bot * 0.6;
     }
 
-    if (bot->speed < velAlvo) {
-        bot->speed += 120 * dt;
-    } else {
+    if (bot->speed < speed_final && bot->speed <= 200) {
+        bot->speed += 150 * dt;
+    }else if(bot->speed >= 200 && bot->speed <= 700){
+        bot->speed += 100 * dt;    
+    }else if(bot-> speed >= 700 && bot->speed < speed_final){
+        bot->speed += 30 * dt;
+    }else {
         bot->speed -= 250 * dt;
     }
 

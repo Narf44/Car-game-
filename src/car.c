@@ -30,7 +30,7 @@ void AtualizarCarro(carro *c, float dt) {
     
     if (IsKeyDown(KEY_W)) {
         c->speed += c->aumentospeed * dt;
-        if(c->speed<= 300){
+        if(c->speed<= 200){
             c->aumentospeed = 150;
         }else if(c->speed >= 200 && c->speed <= 700){
             c->aumentospeed = 100;

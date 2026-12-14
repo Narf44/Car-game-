@@ -176,7 +176,7 @@ int main() {
                 }
 
                     if (bots[i].checkpoint_atual != checkpoint_anterios_dos_bot[i]) {
-                        velocidade_bot[i] = GetRandomValue(700, 900);
+                        velocidade_bot[i] = GetRandomValue(1000, 1200);
                         desvio_bot[i] = GetRandomValue(-70, 70);
                         checkpoint_anterios_dos_bot[i] = bots[i].checkpoint_atual;
                     }
@@ -226,6 +226,9 @@ int main() {
 
         BeginDrawing();
             ClearBackground(BLACK);
+            DrawTextureEx(painelpista1, (Vector2){-150, -100}, 0.0, 1.4, WHITE);
+            DrawRectangle(0, 0, larguraTela, alturaTela, Fade(BLACK, 0.7));
+            
             if (IsKeyPressed(KEY_BACKSPACE)) {
                 estadoatual = SAIR;
             }
@@ -245,15 +248,23 @@ int main() {
                 }
                 UpdateMusicStream(musicamenu);
 
-                DrawText("BABY SPEED", 440, 220, 65, YELLOW);
+                DrawText("BABY SPEED", 434, 224, 65, BLACK);
+                DrawText("BABY SPEED", 430, 220, 65, YELLOW);
 
                 DrawRectangleRec(botao_jogar, mouse_por_cima ? GOLD : YELLOW);
-                DrawRectangleLinesEx(botao_jogar, 3, WHITE);
-
-                DrawText("JOGAR(ENTER)", 585, 373, 30, BLACK);
+                DrawRectangleLinesEx(botao_jogar, 3, WHITE);               
+                DrawText("JOGAR (ENTER)", 538, 375, 26, BLACK);
                 
                 DrawRectangleRec(botao_sair, mouse_botao_sair ? GOLD : YELLOW);
-                DrawText("SAIR(ESC)",585, 438, 30, BLACK);
+                DrawRectangleLinesEx(botao_sair, 3, WHITE);
+                DrawText("SAIR (ESC)", 568, 440, 26, BLACK);
+                
+                float y_do_carrinho = mouse_botao_sair ? 452 : 387;
+                DrawTexturePro(car1.carro_textura,
+                (Rectangle){0, 0, car1.carro_textura.width, car1.carro_textura.height},
+                (Rectangle){445, y_do_carrinho, 34, 58},
+                (Vector2){17, 29}, 90, WHITE);
+
                 DrawText("W/A/S/D: Dirigir  |  ESPACO: Drift  |  P: Pausar", 390, 700, 20, LIGHTGRAY);
 
                 if (mouse_por_cima && IsMouseButtonPressed(MOUSE_LEFT_BUTTON) || IsKeyPressed(KEY_ENTER)) {
@@ -277,7 +288,8 @@ int main() {
                 bool mapa2_mouse = CheckCollisionPointRec(mouse, mapa2);
                 bool botao_voltar2 = CheckCollisionPointRec(mouse, botao_voltar);
 
-                DrawText("SELECIONE A PISTA", 420, 110, 45, YELLOW);
+                DrawText("SELECIONE A PISTA", 414, 114, 45, BLACK);
+                DrawText("SELECIONE A PISTA", 410, 110, 45, YELLOW);
 
                 DrawRectangleRec(mapa1, mapa1_mouse ? GOLD : YELLOW);
                 DrawRectangleLinesEx(mapa1, 3, WHITE);
@@ -300,7 +312,7 @@ int main() {
                 
                 DrawRectangleRec(botao_voltar, botao_voltar2 ? GOLD : YELLOW);
                 DrawRectangleLinesEx(botao_voltar, 3, WHITE);
-                DrawText("VOLTAR", 590, 622, 26, BLACK);
+                DrawText("VOLTAR", 588, 622, 26, BLACK);
 
                 if (mapa1_mouse && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
                     DescarregarPista(&pista1);
@@ -342,6 +354,20 @@ int main() {
                     estadoatual = CORRENDO;
                 }
 
+               
+            if (mapa1_mouse) {
+                    DrawTexturePro(car1.carro_textura,
+                    (Rectangle){0, 0, car1.carro_textura.width, car1.carro_textura.height},
+                    (Rectangle){200, 380, 34, 58},
+                    (Vector2){17, 29}, 90, WHITE);
+                }   
+            if (mapa2_mouse) {
+                DrawTexturePro(car1.carro_textura,
+                (Rectangle){0, 0, car1.carro_textura.width, car1.carro_textura.height},
+                (Rectangle){660, 380, 34, 58},
+                (Vector2){17, 29}, 90, WHITE);
+            }
+               
                 if (mapa2_mouse && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
                     DescarregarPista(&pista1);
                     InicializarPista(&pista1, 2, 4.0);
@@ -502,10 +528,12 @@ int main() {
                 }
 
                 DrawRectangleRec(botao_reinicio, botao_reinicio1 ? GOLD : YELLOW);
+                DrawRectangleLinesEx(botao_reinicio, 3, WHITE);
+                DrawText("REINICIAR (R)", 392, 533, 24, BLACK);
+                
                 DrawRectangleRec(botao_menu2, botao_menu3 ? GOLD : YELLOW);
-
-                DrawText("REINICIAR(R)", 416, 533, 24, BLACK);
-                DrawText("MENU(M)", 765, 533, 24, BLACK);
+                DrawRectangleLinesEx(botao_menu2, 3, WHITE);
+                DrawText("MENU (M)", 745, 533, 24, BLACK);
 
                 if (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_M) || IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && (botao_reinicio1 || botao_menu3)) {
                     car1.posx = largada_x;
@@ -556,11 +584,13 @@ int main() {
                 bool botao_fechar = CheckCollisionPointRec(mouse, botao_sim);
                 bool botao_continuar = CheckCollisionPointRec(mouse, botao_nao);
 
-                DrawRectangleRec(botao_nao, botao_continuar ? GOLD : YELLOW);
                 DrawRectangleRec(botao_sim, botao_fechar ? GOLD : YELLOW);
+                DrawRectangleLinesEx(botao_sim, 3, WHITE);
+                DrawText("SIM", 508, 442, 26, BLACK);
 
-                DrawText("SIM", 505, 442, 26, BLACK);
-                DrawText("NÃO", 722, 442, 26, BLACK);   
+                DrawRectangleRec(botao_nao, botao_continuar ? GOLD : YELLOW);
+                DrawRectangleLinesEx(botao_nao, 3, WHITE);
+                DrawText("NAO", 724, 442, 26, BLACK);
 
                 if(CheckCollisionPointRec(mouse, botao_sim) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
                     CloseWindow();
