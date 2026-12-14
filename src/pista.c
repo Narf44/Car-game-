@@ -88,7 +88,7 @@ void AtualizarPista(Pista *p, carro *c, float oldX, float oldY, float dt) {
     if (imgX < 0 || imgX >= p->mascara.width || imgY < 0 || imgY >= p->mascara.height) {
         c->posx = oldX;
         c->posy = oldY;
-        c->speed = -c->speed * 0.3f;
+        c->speed = -c->speed * 0.3;
     } else {
         Color cor = GetImageColor(p->mascara, imgX, imgY);
 
